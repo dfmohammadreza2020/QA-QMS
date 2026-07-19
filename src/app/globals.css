@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #fdf8e7;
+  --color-gold-100: #f9edc4;
+  --color-gold-200: #f0d98c;
+  --color-gold-300: #e6c45a;
+  --color-gold-400: #dcb13a;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8942a;
+  --color-gold-700: #967622;
+  --color-gold-800: #75591c;
+  --color-gold-900: #574115;
+  --color-ink-950: #060605;
+  --color-ink-900: #0b0b0a;
+  --color-ink-800: #121210;
+  --color-ink-700: #1a1a17;
+  --color-ink-600: #242421;
+  --font-vazir: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+}
+
+:root {
+  --bg: #060605;
+  --bg2: #0b0b0a;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.06);
+  --border: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(212, 175, 55, 0.35);
+  --text: #f4f1e6;
+  --muted: #a09a89;
+}
+
+[data-theme="light"] {
+  --bg: #faf7ef;
+  --bg2: #f3efe2;
+  --surface: rgba(20, 18, 10, 0.035);
+  --surface-strong: rgba(20, 18, 10, 0.06);
+  --border: rgba(150, 118, 34, 0.25);
+  --border-strong: rgba(150, 118, 34, 0.45);
+  --text: #1c1a12;
+  --muted: #6d6650;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-vazir);
+  min-height: 100vh;
+}
+
+::selection { background: rgba(212, 175, 55, 0.35); }
+
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8a6d20, #5c4712);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #f5e08c 0%, #d4af37 45%, #9c7a1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gold-ring { border: 1px solid var(--border-strong); box-shadow: 0 0 0 1px rgba(212,175,55,0.08), 0 10px 40px -18px rgba(212,175,55,0.4); }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+.floaty { animation: floaty 7s ease-in-out infinite; }
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+.pulse-gold { animation: pulse-gold 2.4s infinite; }
+
+@keyframes shimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.shimmer {
+  background: linear-gradient(120deg, #f5e08c 20%, #fffbe6 40%, #d4af37 60%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.ambient {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(212, 175, 55, 0.12), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(212, 175, 55, 0.08), transparent 55%);
+}
+
+[data-theme="light"] .ambient {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(150, 118, 34, 0.12), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(150, 118, 34, 0.08), transparent 55%);
+}
+
+input, select, textarea { font-family: var(--font-vazir); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.7; }
+
+.field {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  font-size: 0.875rem;
+}
+.field:focus { border-color: var(--border-strong); box-shadow: 0 0 0 3px rgba(212,175,55,0.12); }
+select.field option { background: #141412; color: #f4f1e6; }
+[data-theme="light"] select.field option { background: #fff; color: #1c1a12; }
+
+@media print {
+  body * { visibility: hidden; }
+  #print-zone, #print-zone * { visibility: visible; }
+  #print-zone { position: absolute; inset: 0; width: 100%; }
+  .no-print { display: none !important; }
+}

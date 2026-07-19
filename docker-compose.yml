@@ -1,0 +1,39 @@
+# راه‌اندازی یک‌فرمان سامانه QMS روی سرور داخلی کارخانه / لپ‌تاپ
+# اجرا: docker compose up -d
+# سپس مرورگر: http://localhost:3000  (admin / admin123)
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: qms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: qms_db
+    volumes:
+      - qms-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: qms-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # جدول‌ها و داده‌های اولیه به‌صورت خودکار در اولین اجرا ساخته می‌شوند
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/qms_db
+      SESSION_SECRET: change-me-to-a-long-random-string
+    ports:
+      - "3000:3000"
+
+volumes:
+  qms-data:
